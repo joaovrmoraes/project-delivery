@@ -24,6 +24,32 @@ Orca's own guide is the authority on commands: load it once per session with
 - If the chosen executable fails, report its error and stop. Do not fall
   through to another one.
 
+## Worktree placement
+
+The orchestrator runs in the **epic** worktree. Each role goes where its work
+is, and every worker starts with `orchestration worker-start` so Orca tracks
+it in the run:
+
+| Who | Placement |
+|---|---|
+| Lane worker (edits code) | `--worktree new-child --name <lane> --base-branch <epic-branch>`: a child of the epic worktree, branched from the epic |
+| Reviewers | `--worktree id:<the lane's full id>`: the lane's existing worktree, read-only spec |
+| Simulator on the integrated result | `--worktree current` (the epic worktree) |
+| Research | `--worktree current`; it edits nothing |
+
+- Always pass `--base-branch`. In Orca, lineage (child of) and the Git base
+  are separate decisions: being a child does not make the epic the base.
+- A fresh worker does not need a new worktree. Create one only for work that
+  edits files in parallel; reviewers and research reuse an existing one.
+- Copy worktree ids whole (`<repo-id>::<path>`) from `worktree list --json`;
+  a bare repo id is not a worktree id.
+- Pick the model per role with `--model` and `--effort` on `worker-start`,
+  from the personal layer's roles.
+- New child worktrees run the repo's setup by default (`--setup`); keep the
+  repository's policy unless the user says otherwise.
+- After a lane is merged into the epic, remove its child worktree
+  (`worktree rm`) and close its terminals.
+
 ## Dispatching
 
 - Pass specs through a file or a quoted heredoc (`<<'EOF'`), so the shell does
