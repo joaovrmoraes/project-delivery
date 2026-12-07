@@ -1,0 +1,23 @@
+# Reports and dashboards
+
+Use the agent's report and dashboard skills whenever a result is better read
+as a page than as chat: the plan, the baseline, test evidence, the closing
+report.
+
+- **Visual context:** match the project's own theme, colors and typography.
+  If the project has none, use a neutral dark base.
+- **Numbers:** check them against the expected totals before showing them.
+  Compare honestly, and put the action next to the problem.
+- **Delivery:** a local file by default. Publish or share only when the user
+  wants it.
+
+## Closing report (phase 7)
+
+- What was delivered, and on which epic branch.
+- Evidence: tests and simulation, with commands.
+- Review findings and how each was resolved.
+- Deferred decisions taken, for the user to confirm or overturn.
+- Open issues and follow-ups.
+- Estimate vs actual time.
+- Next step: the epic branch is ready for the user to merge into the chosen
+  environment branch.

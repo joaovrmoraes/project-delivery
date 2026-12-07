@@ -1,0 +1,52 @@
+# Personal layer
+
+The repository holds the base. Each user's own settings live outside it:
+
+- `$PROJECT_DELIVERY_HOME` when set, so each person can name and place their
+  own layer (for example `~/.config/<handle>-project-delivery`);
+- otherwise `${XDG_CONFIG_HOME:-~/.config}/project-delivery`.
+
+It stays outside the skill folder because the same skill is linked into several
+agents (all of them share one layer and learn together), because updating the
+base must never overwrite it, and because the base repository is public.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `config.yaml` | Agent, model and effort per role; kit and enabled flags; memory target |
+| `learned.md` | Rules learned from the user, each with date and reason |
+
+## Creating it
+
+Run `install.sh` from the repository. It copies `defaults/` into the layer and
+starts its git history. If the user prefers, create the folder by hand with
+the same files.
+
+## Learning
+
+When the user corrects you, rejects a path, or makes a decision that will
+repeat across runs:
+
+1. Propose the change: the exact lines for `learned.md` or `config.yaml`, and
+   the reason in one line.
+2. Wait for a yes. Never write without one.
+3. Write it and commit only the layer's files, with the layer's own identity:
+   `git -C <layer> add -- config.yaml learned.md && git -C <layer> -c user.name=project-delivery -c user.email=project-delivery@localhost commit -m "<what> — <why>"`.
+
+A rule that the user thinks applies to everyone becomes a suggestion for the
+base repository, not a silent change.
+
+## Cleaning up
+
+Every few runs, or when `learned.md` grows long, propose a cleanup: merge
+repeated rules, flag contradictory ones, drop rules that no longer apply. Show
+the diff and ask, like any other change.
+
+## Versions and reset
+
+- History: `git -C <layer> log --oneline`.
+- Undo one change: `git -C <layer> revert <commit>`.
+- Go back to an earlier version: `git -C <layer> checkout <commit> -- . && git -C <layer> commit -m "back to <commit>"`.
+- Reset to the base defaults: `install.sh --reset`. The previous state stays
+  in the history.

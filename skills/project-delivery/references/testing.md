@@ -1,0 +1,35 @@
+# What counts as tested
+
+Tests run before any integration. A lane is tested when all of these hold, in
+this order:
+
+1. **Local CI.** Type-check, lint, build and every step of the project's CI,
+   run locally. Read the CI configuration and reproduce its steps, so an error
+   never reaches the repository for the cloud CI to send back.
+2. **TDD.** New logic gets its tests first. Bug fixes get a test that fails
+   before the fix and passes after.
+3. **End to end.** The e2e suite, plus new e2e cases for the delivered flows.
+4. **Evidence.** Each command and a summary of its output go in the report.
+   "Passed" without the command is not evidence.
+5. **Simulation.** Run the system with everything pointing at local resources
+   and use it like a user or a client system would: open screens, click
+   through the flows, call the endpoints, try the edge cases, watch logs and
+   console for errors. Use the IDE's browser when there is one.
+
+The `developer` runs 1 to 4 in its lane; the `tester` writes the new e2e
+cases; the `simulator` runs step 5.
+
+## Rules
+
+- Parallel lanes must not clash: give each worktree its own ports, database
+  or schema name and container project name, or run the simulation one lane
+  at a time and once more on the integrated epic.
+- Never point a local run at production resources unless the user decided so
+  at intake.
+- When a test passed against a fake or a mock, validate the design against
+  real data in read-only mode before closing it, when that is possible and
+  allowed.
+- If something cannot be tested locally, say so plainly and say what would be
+  needed. Never report it as tested.
+- A failing test becomes a fix task for the owning lane. A simulation problem
+  goes back to the orchestrator, which dispatches a worker to fix it.

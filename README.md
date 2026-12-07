@@ -1,6 +1,6 @@
 # project-delivery
 
-> **Status: planning.** Nothing here is ready to install yet.
+> **Status: early.** Written and self-checked, not yet battle-tested on real runs.
 
 A personal agent skill that encodes how I deliver software projects with AI agents: read the project first, plan, stop for approval, build in parallel, test, review, integrate, close. It is my way of working, written down so an agent can follow it.
 
@@ -36,14 +36,35 @@ Nothing personal is ever committed to this repository.
 
 A toolbox of third-party skills for UI polish, UX critique, code navigation, security, privacy and interviewing. The skill knows what each one does and lets the orchestrator or the worker decide when to use it. It can check which ones are installed in each agent, suggest installing them, and install them with your approval, after a due-diligence pass on provenance, license, maintenance and permissions. Any of them can be disabled at any time.
 
-## Planned layout
+## Install
+
+```sh
+git clone https://github.com/joaovrmoraes/project-delivery.git
+cd project-delivery
+./install.sh
+```
+
+`install.sh` links every skill in `skills/` into each agent it finds (`~/.claude`, `~/.codex`, `~/.gemini`), skipping any skill of the same name that it did not install, and creates your personal layer from `defaults/` if you have none. Other agents: link or copy the `skills/` folders where your agent loads skills.
+
+Set `PROJECT_DELIVERY_HOME` to name or place your personal layer elsewhere, for example `~/.config/<handle>-project-delivery`.
+
+- Update: `git pull`. Your personal layer is not touched.
+- Reset your personal layer to the defaults: `./install.sh --reset` (earlier versions stay in its git history).
+- Self-check: `tests/install-test.sh`.
+
+## Use
+
+Ask your agent to build, fix or ship something and mention `project-delivery`, or let the skill trigger on its own. On the first run it checks your agents and models, the kit, and where to keep memories, then asks where the work comes from.
+
+## Layout
 
 ```
 skills/
-  project-delivery/       the delivery method (phases, decisions, testing, review, kit)
+  project-delivery/       the delivery method: SKILL.md plus references/ loaded on demand
   orca-best-practices/    operating practices for the Orca IDE; one such skill per IDE
-defaults/                 base personal layer, used on first install and on reset
-install.sh                links the skills into each agent and creates the personal layer
+defaults/                 base personal layer: config.yaml, learned.md
+install.sh                links the skills and creates or resets the personal layer
+tests/                    self-check for install.sh
 ```
 
 ## License
