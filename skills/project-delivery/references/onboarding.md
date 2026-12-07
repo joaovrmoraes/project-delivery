@@ -4,18 +4,26 @@ Runs on the first use (no personal layer, or `onboarded` empty in
 `config.yaml`) and whenever the user asks to set up or reconfigure
 project-delivery. It turns the defaults into the user's own layer.
 
-Ask one step at a time, in the user's language. Use the agent's structured
-question tool when it has one. For every step, show the current value and
-offer "keep" as the first option, so a user who already has a layer only
-confirms. Write nothing until the summary is approved.
+Ask in the user's language. Use the agent's structured question tool when it
+has one; independent steps can share one form. For every step, show the
+current value and offer "keep" as the first option, so a user who already has
+a layer only confirms. Write nothing until the summary is approved.
+
+Put everything the user needs to answer **inside the question** (its text,
+option descriptions or preview): the roles table, the current values, the
+diff. Text you write before a question tool can be collapsed or hidden in the
+agent's interface, so never say "see the table above".
+
+Speak about the layer as the user's ("your personal layer"), never as yours.
 
 ## 0. Welcome
 
-In three or four lines: what the skill does (plans, builds with parallel
-agents, tests, reviews, integrates), that it is advice and the user's request
-and the project come first, that it stops before anything critical, and that
-it never changes the personal layer without asking. Say the onboarding takes
-about five questions and can be skipped (defaults stay; ask again next run).
+Always, also when a layer already exists. In three or four lines: what the
+skill does (plans, builds with parallel agents, tests, reviews, integrates),
+that it is advice and the user's request and the project come first, that it
+stops before anything critical, and that it never changes the personal layer
+without asking. Say the onboarding takes about five questions and can be
+skipped (defaults stay; ask again next run).
 
 ## 1. Personal layer
 
@@ -61,7 +69,9 @@ whether to confirm before every write (`memory.confirm`).
 ## 5. Language
 
 Ask the reply language (`language`), or leave it empty to follow the language
-the user writes in. Project files always follow the project's own language.
+the user writes in. If `learned.md` already states a language, offer it as the
+"keep" option instead of deciding silently. Project files always follow the
+project's own language.
 
 ## 6. Kit
 
