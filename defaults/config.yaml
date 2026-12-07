@@ -3,6 +3,9 @@
 # Model ids are examples: the skill checks them at the start of each run and
 # asks what to use when one is not available on this machine.
 
+onboarded: ""      # date of the last onboarding; empty = run it on the next use
+language: ""       # reply language; empty = follow the language the user writes in
+
 roles:
   orchestrator: { agent: claude, model: claude-opus-5-5, effort: high }
   developer:    { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }

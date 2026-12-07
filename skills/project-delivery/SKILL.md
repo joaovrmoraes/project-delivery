@@ -6,8 +6,8 @@ description: >-
   parallel worktrees, test locally, review with two independent models,
   integrate into an epic branch and close. Use when the user asks to deliver,
   plan or orchestrate a feature, epic or project with agents or workers, when
-  work spans several lanes (front end, back end, services), or when the user
-  says "project-delivery". Not for a quick single-file fix the user wants done
+  work spans several lanes (front end, back end, services), when the user
+  says "project-delivery", or asks to set up or reconfigure it. Not for a quick single-file fix the user wants done
   directly. Advisory: the user's request and the project's own specs, ADRs and
   system design take precedence over this skill.
 ---
@@ -33,7 +33,9 @@ surprise.
 
 1. **Personal layer.** Read it from `$PROJECT_DELIVERY_HOME`, or
    `${XDG_CONFIG_HOME:-~/.config}/project-delivery` (`config.yaml`,
-   `learned.md`). Missing: offer to create it (`references/personal-layer.md`).
+   `learned.md`). If it is missing, or `onboarded` is empty, run the
+   onboarding first (`references/onboarding.md`); the user may skip it. Also
+   run it whenever the user asks to set up or reconfigure project-delivery.
 2. **Agents and models.** For each role in `config.yaml`, check that its agent
    CLI is installed and its model is available: the CLI's model list when it
    has one, otherwise a minimal test call. If you cannot verify a model, say it
@@ -112,6 +114,7 @@ repeated, contradictory or no longer used.
 
 | File | Read when |
 |---|---|
+| `references/onboarding.md` | First use, or "set up / reconfigure project-delivery" |
 | `references/project-baseline.md` | Phase 0 |
 | `references/planning.md` | Phase 1 |
 | `references/decisions.md` | Any decision |

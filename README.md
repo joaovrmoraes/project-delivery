@@ -36,7 +36,15 @@ Nothing personal is ever committed to this repository.
 
 A toolbox of third-party skills for UI polish, UX critique, code navigation, security, privacy and interviewing. The skill knows what each one does and lets the orchestrator or the worker decide when to use it. It can check which ones are installed in each agent, suggest installing them, and install them with your approval, after a due-diligence pass on provenance, license, maintenance and permissions. The kit starts off and is turned on by area as the work needs it, except the bundled due-diligence skill. Any skill can be disabled again at any time.
 
-## Install
+## Getting started
+
+### 1. Requirements
+
+- `git` and `bash` (Linux or macOS; on Windows, use WSL).
+- At least one agent CLI that loads skills: Claude Code, Codex, Gemini CLI or another.
+- Optional: an IDE with agent orchestration (the skill has practices for Orca), and the agents you want for each role (for example Claude for orchestration and review, Codex for development).
+
+### 2. Install
 
 ```sh
 git clone https://github.com/joaovrmoraes/project-delivery.git
@@ -44,17 +52,46 @@ cd project-delivery
 ./install.sh
 ```
 
-`install.sh` links every skill in `skills/` into each agent it finds (`~/.claude`, `~/.codex`, `~/.gemini`), skipping any skill of the same name that it did not install, and creates your personal layer from `defaults/` if you have none. Other agents: link or copy the `skills/` folders where your agent loads skills.
+`install.sh`:
 
-Set `PROJECT_DELIVERY_HOME` to name or place your personal layer elsewhere, for example `~/.config/<handle>-project-delivery`.
+- links every skill in `skills/` into each agent it finds (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`). It skips a skill of the same name that it did not install, and tells you;
+- creates your personal layer in `~/.config/project-delivery` from `defaults/`, as its own git repository. An existing layer is kept.
 
-- Update: `git pull`. Your personal layer is not touched.
-- Reset your personal layer to the defaults: `./install.sh --reset` (earlier versions stay in its git history).
-- Self-check: `tests/install-test.sh`.
+Using another agent? Link or copy the folders in `skills/` to wherever it loads skills from.
 
-## Use
+Want your own name or place for the layer? Set `PROJECT_DELIVERY_HOME` in your shell profile before installing, for example `export PROJECT_DELIVERY_HOME=~/.config/<handle>-project-delivery`.
 
-Ask your agent to build, fix or ship something and mention `project-delivery`, or let the skill trigger on its own. On the first run it checks your agents and models, the kit, and where to keep memories, then asks where the work comes from.
+Open a **new** agent session afterwards: running sessions do not reload skills.
+
+### 3. First run: onboarding
+
+Ask your agent to "set up project-delivery", or just start a delivery. On the first use the skill walks you through a short onboarding, one question at a time:
+
+1. where your personal layer is (it offers to create it if missing);
+2. which agent CLIs you have and want to use;
+3. which agent, model and effort serve each role (orchestrator, developer, two reviewers, tester, simulator, research), checking that each model exists;
+4. whether and where to keep memories (a notes app, Markdown folders, or nowhere);
+5. reply language;
+6. which supporting-skill areas, if any, start enabled.
+
+It shows the resulting changes and writes nothing until you approve. You can skip it; it asks again next time.
+
+### 4. Everyday use
+
+Ask for a feature, an epic or a project "with project-delivery", or describe work across several lanes and let the skill trigger. It reads the project, plans, and stops for your approval before building.
+
+Change settings any time: "change my project-delivery settings" or "run the project-delivery onboarding".
+
+### Maintenance
+
+| What | How |
+|---|---|
+| Update the skills | `git pull` in the clone. Your personal layer is not touched |
+| See every change to your layer | `git -C ~/.config/project-delivery log` |
+| Undo one change | `git -C ~/.config/project-delivery revert <commit>` |
+| Reset the layer to the defaults | `./install.sh --reset` (earlier versions stay in its history) |
+| Check the installer | `tests/install-test.sh` |
+| Uninstall | Remove the links: `rm ~/.{claude,codex,gemini}/skills/{project-delivery,orca-best-practices,oss-skill-due-diligence}`. Delete `~/.config/project-delivery` only if you also want to drop your layer |
 
 ## Layout
 
