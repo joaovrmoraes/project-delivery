@@ -1,0 +1,30 @@
+# Personal layer: lives in ~/.config/project-delivery, never in this repo
+user/
+personal/
+*.local.*
+*.local
+
+# Run artifacts and memories
+runs/
+reports/
+memories/
+.orca/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Agent local settings
+.claude/settings.local.json
+.codex/
+.gemini/
+
+# Tooling
+node_modules/
+*.log
+.DS_Store
