@@ -41,8 +41,9 @@ surprise.
    suggesting one of the same category. Never substitute silently. You are the
    agent the user opened: if that differs from the configured orchestrator,
    mention it once.
-3. **Kit.** Check which enabled kit skills are installed in the agents that will
-   use them. Suggest installing the missing ones (`references/kit.md`).
+3. **Kit.** The kit starts off and is turned on by area as the work needs it.
+   Check that the enabled skills are installed in the agents that will use
+   them, and suggest installing the missing ones (`references/kit.md`).
 4. **Memory.** If `memory.target` is `ask`, ask once where to keep memories, and
    offer to save the answer to the personal layer (`references/memory.md`).
 5. **Intake.** Ask where the work comes from and where it goes

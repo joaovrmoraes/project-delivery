@@ -34,7 +34,7 @@ Nothing personal is ever committed to this repository.
 
 ## Supporting skills (kit)
 
-A toolbox of third-party skills for UI polish, UX critique, code navigation, security, privacy and interviewing. The skill knows what each one does and lets the orchestrator or the worker decide when to use it. It can check which ones are installed in each agent, suggest installing them, and install them with your approval, after a due-diligence pass on provenance, license, maintenance and permissions. Any of them can be disabled at any time.
+A toolbox of third-party skills for UI polish, UX critique, code navigation, security, privacy and interviewing. The skill knows what each one does and lets the orchestrator or the worker decide when to use it. It can check which ones are installed in each agent, suggest installing them, and install them with your approval, after a due-diligence pass on provenance, license, maintenance and permissions. The kit starts off and is turned on by area as the work needs it, except the bundled due-diligence skill. Any skill can be disabled again at any time.
 
 ## Install
 
@@ -62,6 +62,7 @@ Ask your agent to build, fix or ship something and mention `project-delivery`, o
 skills/
   project-delivery/       the delivery method: SKILL.md plus references/ loaded on demand
   orca-best-practices/    operating practices for the Orca IDE; one such skill per IDE
+  oss-skill-due-diligence/  vets libraries and third-party skills before adoption
 defaults/                 base personal layer: config.yaml, learned.md
 install.sh                links the skills and creates or resets the personal layer
 tests/                    self-check for install.sh

@@ -17,22 +17,23 @@ memory:
   path: ""         # folder for markdown, or folder/space inside the tool
   confirm: true    # ask before every write
 
-# Supporting skills. enabled: false keeps a skill installed but unused.
+# Supporting skills, off by default: the skill suggests turning one on when the work
+# reaches its area. enabled: false keeps a skill installed but unused.
 # Installing a skill adds version: (tag or sha) and installed: (date) to its entry.
 kit:
-  emil:                    { source: emilkowalski/skills,                      enabled: true }
-  impeccable:              { source: pbakaus/impeccable,                       enabled: true }
-  web-interface-guidelines: { source: vercel-labs/web-interface-guidelines,    enabled: true }
-  designer-skills:         { source: Owl-Listener/designer-skills,             enabled: true }
-  dashboard-design:        { source: abdiraimov-otabek/dashboard-design-skill, enabled: true }
-  pixel2motion:            { source: nolangz/pixel2motion,                     enabled: true }
-  codegraph:               { source: colbymchenry/codegraph,                   enabled: true }
-  graphify:                { source: Graphify-Labs/graphify,                   enabled: true }
-  ponytail:                { source: DietrichGebert/ponytail,                  enabled: true }
-  oss-skill-due-diligence: { source: user-provided,                            enabled: false }  # no public repo yet: bring your own
-  security-audit:          { source: cloudflare/security-audit-skill,          enabled: true }
-  lgpd-skills:             { source: goul4rt/lgpd-skills,                      enabled: true }
-  grill-me:                { source: mattpocock/skills,                        enabled: true }  # needs grilling
-  grilling:                { source: mattpocock/skills,                        enabled: true }
-  elephant-goldfish-model: { source: google/elephant-goldfish-model,           enabled: true }
-  ecc:                     { source: affaan-m/ECC,                             enabled: true }
+  emil:                    { source: emilkowalski/skills,                      enabled: false }
+  impeccable:              { source: pbakaus/impeccable,                       enabled: false }
+  web-interface-guidelines: { source: vercel-labs/web-interface-guidelines,    enabled: false }
+  designer-skills:         { source: Owl-Listener/designer-skills,             enabled: false }
+  dashboard-design:        { source: abdiraimov-otabek/dashboard-design-skill, enabled: false }
+  pixel2motion:            { source: nolangz/pixel2motion,                     enabled: false }
+  codegraph:               { source: colbymchenry/codegraph,                   enabled: false }
+  graphify:                { source: Graphify-Labs/graphify,                   enabled: false }
+  ponytail:                { source: DietrichGebert/ponytail,                  enabled: false }
+  oss-skill-due-diligence: { source: bundled,                                  enabled: true }   # ships with this repo; vets the others
+  security-audit:          { source: cloudflare/security-audit-skill,          enabled: false }
+  lgpd-skills:             { source: goul4rt/lgpd-skills,                      enabled: false }
+  grill-me:                { source: mattpocock/skills,                        enabled: false }  # needs grilling
+  grilling:                { source: mattpocock/skills,                        enabled: false }
+  elephant-goldfish-model: { source: google/elephant-goldfish-model,           enabled: false }
+  ecc:                     { source: affaan-m/ECC,                             enabled: false }

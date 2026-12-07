@@ -21,21 +21,31 @@ stays installed but is not used.
 | Back end | Calls and change impact | `colbymchenry/codegraph` |
 | Back end | Code × docs × schemas map | `Graphify-Labs/graphify` |
 | Back end, QA | Minimal code; review, audit, debt ledger | `DietrichGebert/ponytail` |
-| Security | Due diligence of libraries and skills | user-provided |
+| Security | Due diligence of libraries and skills | bundled in this repository |
 | Security | Defensive security audit | `cloudflare/security-audit-skill` |
 | Security | Privacy and data protection | `goul4rt/lgpd-skills` |
 | Other | Critical interview (`grill-me` needs `grilling`) | `mattpocock/skills` |
 | Other | Spec reviewed by context-free agents | `google/elephant-goldfish-model` |
 | Other | Plan → test → build → review cycle | `affaan-m/ECC` |
 
+## On demand
+
+The kit starts off, except the bundled due-diligence skill. Skills are turned
+on when the work needs them:
+
+- When the plan reaches an area (front end, back end, security, privacy,
+  dashboards, interviewing...), name the kit skills for that area in one short
+  list, say what each would add, and offer to turn them on.
+- Turning one on: set `enabled: true` in the personal layer (asking first, as
+  with every layer change), then install it if needed.
+
 ## Start of a run
 
-For each enabled skill, check whether it is installed in each agent that will
-use it (the orchestrator's agent and the workers' agents). Workers often run on
-a different agent than the orchestrator, so a skill installed in one is not
-available in the other.
-
-Report what is missing in one short list and offer to install it.
+For each **enabled** skill, check whether it is installed in each agent that
+will use it (the orchestrator's agent and the workers' agents). Workers often
+run on a different agent than the orchestrator, so a skill installed in one is
+not available in the other. Report what is missing in one short list and offer
+to install it.
 
 ## Installing
 
