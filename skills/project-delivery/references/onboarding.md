@@ -89,6 +89,10 @@ Show the resulting `config.yaml` changes as a diff. On approval, write them,
 set `onboarded: <YYYY-MM-DD>`, and commit in the layer
 (`personal-layer.md`) with the message "onboarding".
 
+If the layer has no remote, recommend backing it up to a private repository
+(`personal-layer.md`, "Backup and other machines") and offer to create it.
+Never a public one.
+
 ## 8. How to change things later
 
 Tell the user, in a few lines:

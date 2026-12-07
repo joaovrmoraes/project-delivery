@@ -43,8 +43,24 @@ repeat across runs:
      commit -m "<what> — <why>" -- config.yaml learned.md
    ```
 
+4. If the layer has a remote, push after the commit (`git -C <layer> push`).
+
 A rule that the user thinks applies to everyone becomes a suggestion for the
 base repository, not a silent change.
+
+## Backup and other machines
+
+Recommend keeping the layer in a **private** remote repository, never a public
+one: it holds the user's rules, tools and preferences.
+
+- Create it: `gh repo create <handle>/project-delivery-layer --private --source <layer> --push`
+  (or any private Git host).
+- New machine: clone it to the layer path **before** running `install.sh`,
+  which keeps an existing layer:
+  `git clone <private-url> ~/.config/project-delivery`.
+
+The base and the layer are separate on purpose: fork the base repository to
+change the method itself; keep personal settings in the private layer.
 
 ## Cleaning up
 

@@ -32,6 +32,16 @@ The skill proposes updates to your personal layer when you correct it or repeat 
 
 Nothing personal is ever committed to this repository.
 
+**Back up your layer in a private repository** (never a public one), so your settings survive a new machine:
+
+```sh
+gh repo create <handle>/project-delivery-layer --private --source ~/.config/project-delivery --push
+```
+
+On a new machine, clone it to `~/.config/project-delivery` before running `install.sh`; the installer keeps an existing layer.
+
+Want to change the method itself? Fork this repository. Keep your personal settings in your private layer, so you can still pull updates to the base.
+
 ## Supporting skills (kit)
 
 A toolbox of third-party skills for UI polish, UX critique, code navigation, security, privacy and interviewing. The skill knows what each one does and lets the orchestrator or the worker decide when to use it. It can check which ones are installed in each agent, suggest installing them, and install them with your approval, after a due-diligence pass on provenance, license, maintenance and permissions. The kit starts off and is turned on by area as the work needs it, except the bundled due-diligence skill. Any skill can be disabled again at any time.
