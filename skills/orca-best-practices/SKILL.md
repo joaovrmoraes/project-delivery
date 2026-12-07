@@ -26,14 +26,23 @@ Orca's own guide is the authority on commands: load it once per session with
 
 ## Worktree placement
 
-The orchestrator runs in the **epic** worktree. Each role goes where its work
-is, and every worker starts with `orchestration worker-start` so Orca tracks
-it in the run:
+Orca shows worktrees as levels 0, 1 and 2. The orchestrator runs in the
+**epic** worktree (level 0) and dispatches every level itself. Every worker
+starts with `orchestration worker-start`, so Orca tracks it in the run.
+
+| Level | Worktree | How to create it |
+|---|---|---|
+| 0 | Epic | The orchestrator's own worktree |
+| 1 | Lane (normal) or story (large), child of the epic | `worker-start --worktree new-child --name <lane-or-story> --base-branch <epic-branch>` |
+| 2 | Task, child of its story (large only) | `worktree create --name <task> --parent-worktree id:<story's full id> --base-branch <story-branch> --json`, then `worker-start --worktree id:<task's full id>` |
+
+`new-child` makes a child of the orchestrator's worktree, so a level-2 task is
+created first with an explicit `--parent-worktree`, then given its worker.
 
 | Who | Placement |
 |---|---|
-| Lane worker (edits code) | `--worktree new-child --name <lane> --base-branch <epic-branch>`: a child of the epic worktree, branched from the epic |
-| Reviewers | `--worktree id:<the lane's full id>`: the lane's existing worktree, read-only spec |
+| Reviewers | `--worktree id:<full id of the lane, story or risky task under review>`, read-only spec |
+| Story integration check (task merges, local CI) | The orchestrator, in the story's worktree |
 | Simulator on the integrated result | `--worktree current` (the epic worktree) |
 | Research | `--worktree current`; it edits nothing |
 
@@ -47,8 +56,9 @@ it in the run:
   from the personal layer's roles.
 - New child worktrees run the repo's setup by default (`--setup`); keep the
   repository's policy unless the user says otherwise.
-- After a lane is merged into the epic, remove its child worktree
-  (`worktree rm`) and close its terminals.
+- After a task is merged into its story, or a lane or story into the epic,
+  remove its worktree (`worktree rm`) and close its terminals. Remove a story's
+  worktree only after all its tasks are merged and removed.
 
 ## Dispatching
 

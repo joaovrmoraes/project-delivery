@@ -20,9 +20,21 @@ resources the local run may touch.
 
 ## Branches
 
-- **Epic branch**: derived from the chosen base. It holds the delivery; stories
-  and tasks integrate into it.
-- **Lane branches**: one per worktree, branched from the epic branch.
+Two shapes. The plan proposes one by size and the user approves it.
+
+| Level | Normal delivery | Large delivery (big story or epic) |
+|---|---|---|
+| 0 | Epic branch, from the chosen base | Epic branch, from the chosen base |
+| 1 | One branch per lane, from the epic | One branch per story, from the epic |
+| 2 | — | One branch per task, from its story |
+
+- The epic holds the delivery; everything integrates into it.
+- Several level-1 branches run in parallel, and several level-2 tasks run in
+  parallel inside each story.
+- Merges go up one level at a time: task → story → epic.
+- One orchestrator, at level 0, plans and dispatches every level. It writes a
+  handoff file at the end of each phase so a long run never depends on one
+  growing context.
 - **Naming**: follow the project's pattern (check `git branch -a` and recent
   merges). With no pattern, propose one, for example
   `<task-id>/<type>/<short-summary>`, and ask.
@@ -37,10 +49,12 @@ the user asks.
 
 | Merge | Who |
 |---|---|
-| Lane branch → epic branch | The orchestrator, after the lane's tests and both reviews pass, handling conflicts and re-running local CI after each merge |
+| Task → story (level 2 → 1) | The orchestrator, after the task's tests pass (and both reviews, for a risky task: see `review.md`) |
+| Lane or story → epic (level 1 → 0) | The orchestrator, after its tests and both reviews pass |
 | Epic branch → dev, qa or production | The user |
 
-The orchestrator never merges into an environment branch, never pushes and
+Every merge is followed by local CI on the receiving branch, and the
+orchestrator resolves conflicts. The orchestrator never merges into an environment branch, never pushes and
 never deploys unless the user asks in this conversation.
 
 ## After merging
@@ -48,5 +62,6 @@ never deploys unless the user asks in this conversation.
 - If the merge needed a non-trivial conflict resolution, send that resolution
   to both reviewers before going on. Ask the user about conflicts you cannot
   resolve with confidence.
-- Re-run local CI and the simulation on the epic branch.
-- Remove the lane's worktree and close its terminals once it is merged.
+- Re-run local CI on the receiving branch, and the simulation when it is the
+  epic.
+- Remove the merged worktree and close its terminals.

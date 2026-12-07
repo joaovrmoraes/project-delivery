@@ -1,5 +1,12 @@
 # Review
 
+## When
+
+- **Lane or story → epic:** both reviewers, on the whole lane or story diff.
+- **Task → story** (large deliveries): tests only, unless the task is risky
+  (schema or migration, public API contract, auth and permissions, data,
+  infra, a large dependency): then both reviewers before it enters the story.
+
 ## Before asking for review
 
 Every known code and functional problem is fixed and the lane is tested

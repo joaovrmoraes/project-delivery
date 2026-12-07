@@ -71,7 +71,9 @@ messages: `[read]`, `[plan]`, `[approval]`, `[build]`, `[test]`, `[review]`,
 | 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch; any conflict resolution reviewed; local CI and the simulation pass again on the epic |
 | 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; worktrees and terminals cleaned up; estimate vs actual recorded |
 
-Phases 3 to 5 repeat per lane. A lane that is ready moves on without waiting
+Large deliveries use three levels: epic (0), stories (1) and tasks (2),
+merging up one level at a time (`references/intake-and-branching.md`).
+Phases 3 to 5 repeat per lane or story. A lane that is ready moves on without waiting
 for the others.
 
 ## Decisions (`references/decisions.md`)
