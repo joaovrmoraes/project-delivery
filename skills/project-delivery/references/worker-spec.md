@@ -10,7 +10,7 @@ rightly refuse a wrong spec, so reviewing it is not a formality.
 
 Goal: <one or two sentences>
 Branch: <lane branch>, worktree <path or selector>, based on <epic branch>
-Agent: <agent / model / effort, from the personal layer or chosen for this unit>
+Agent: <agent / model / effort, from the personal layer (frontend_developer for front-end units, when set) or chosen for this unit>
 
 ## In scope
 - ...

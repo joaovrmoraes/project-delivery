@@ -14,6 +14,9 @@ roles:
   tester:       { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }
   simulator:    { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }
   research:     { agent: codex,  model: gpt-6.2-sol,     effort: high }
+  # Optional, front-end work only. Empty = developer / reviewer_a.
+  frontend_developer: {}
+  frontend_reviewer:  {}   # replaces reviewer_a on front-end lanes; reviewer_b stays
 
 memory:
   target: ask      # ask | none | markdown | <tool name>

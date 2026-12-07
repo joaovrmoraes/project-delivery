@@ -14,7 +14,7 @@ base must never overwrite it, and because the base repository is public.
 
 | File | Holds |
 |---|---|
-| `config.yaml` | Agent, model and effort per role; kit and enabled flags; memory target |
+| `config.yaml` | Agent, model and effort per role (with optional front-end roles); kit and enabled flags; memory target |
 | `learned.md` | Rules learned from the user, each with date and reason |
 
 ## Creating it

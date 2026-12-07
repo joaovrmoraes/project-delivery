@@ -50,7 +50,9 @@ to use for this kind of work.
 
 Show the roles as a table (orchestrator, developer, reviewer_a, reviewer_b,
 tester, simulator, research) with agent, model and effort, adjusted to the
-agents chosen in step 2. Verify each model (see SKILL.md, start of every run)
+agents chosen in step 2. Then offer the optional front-end roles
+(`frontend_developer`, `frontend_reviewer`), which default to the general
+ones when empty. Verify each model (see SKILL.md, start of every run)
 and mark the unverified ones.
 
 - With a single agent, every role uses it. The two reviewers should then use

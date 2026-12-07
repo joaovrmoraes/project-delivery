@@ -17,8 +17,9 @@
 
 5. **Agent per unit**: from the personal layer's roles (`developer` builds,
    `tester` writes e2e tests, `simulator` runs the simulation, `reviewer_a` and
-   `reviewer_b` review, `research` investigates), or a cheaper or stronger
-   choice when the unit justifies it.
+   `reviewer_b` review, `research` investigates; front-end units use
+   `frontend_developer` when it is set), or a cheaper or stronger choice when
+   the unit justifies it.
 6. **Estimate**: give your own estimate and its basis, counting agent build
    time, test runs, review rounds and orchestration overhead. When you have no
    basis, say so and give your best guess anyway. At close, record estimate vs
