@@ -152,8 +152,9 @@ badge, an arbitrary score, or a promise of a complete audit from partial
 reading.
 
 If the project keeps a decision record (ADRs, notes or a knowledge base),
-record the summarized conclusion, date, version or SHA, sources and gaps in its
-existing format; do not change its structure by default. Risk is re-checked
+offer to record the summarized conclusion, date, version or SHA, sources and
+gaps in its existing format, and write it only if the user agrees; do not
+change its structure by default. Risk is re-checked
 before a new adoption; an old evaluation does not replace a current check.
 
 ## Done when

@@ -9,7 +9,9 @@ reviewers read the right base.
 ## Two independent reviewers
 
 - The `reviewer_a` and `reviewer_b` roles from the personal layer, on
-  different models.
+  different models. If only one model is available and the user accepted that
+  in onboarding, run both on it in separate contexts and say the reviews are
+  less independent.
 - Separate contexts: neither knows about the other, and neither sees the
   build conversation.
 - They only review. They change no files and report back to the orchestrator.

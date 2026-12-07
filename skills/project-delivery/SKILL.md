@@ -66,7 +66,7 @@ messages: `[read]`, `[plan]`, `[approval]`, `[build]`, `[test]`, `[review]`,
 | 1 | **Plan** (`references/planning.md`) | Deliverable, micro-deliverables, parallel lanes, dependencies and estimate written; critical decisions listed; ADR and PRD asked |
 | 2 | **Approval** | **Stop and wait.** The user approved the plan and answered every critical decision |
 | 3 | **Build in parallel** (`references/worker-spec.md`) | The lane's worker reported done in its own worktree, with the tests it wrote first passing |
-| 4 | **Test** (`references/testing.md`) | Local CI, the lane's unit and e2e tests and the simulation passed, with commands and output recorded as evidence |
+| 4 | **Test** (`references/testing.md`) | The checks the run's definition of done requires (local CI, unit and e2e tests, simulation) passed, or are marked N/A with a reason, with commands and output recorded as evidence |
 | 5 | **Review** (`references/review.md`) | Both reviewers report no open P1 to P3 finding |
 | 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch; any conflict resolution reviewed; local CI and the simulation pass again on the epic |
 | 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; worktrees and terminals cleaned up; estimate vs actual recorded |

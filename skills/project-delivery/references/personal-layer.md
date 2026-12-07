@@ -19,9 +19,11 @@ base must never overwrite it, and because the base repository is public.
 
 ## Creating it
 
-Run `install.sh` from the repository. It copies `defaults/` into the layer and
-starts its git history. If the user prefers, create the folder by hand with
-the same files.
+Run `install.sh` from the repository. It copies this skill's `defaults/` into
+the layer and starts its git history. Without the repository (the skill was
+copied on its own), create the folder by hand from this skill's `defaults/`
+and `git init` it. The layer must be its own repository, never a folder inside
+another repository.
 
 ## Learning
 
@@ -31,8 +33,15 @@ repeat across runs:
 1. Propose the change: the exact lines for `learned.md` or `config.yaml`, and
    the reason in one line.
 2. Wait for a yes. Never write without one.
-3. Write it and commit only the layer's files, with the layer's own identity:
-   `git -C <layer> add -- config.yaml learned.md && git -C <layer> -c user.name=project-delivery -c user.email=project-delivery@localhost commit -m "<what> — <why>"`.
+3. Write it and commit only the layer's files, with the layer's own identity
+   and without signing or hooks (the same way `install.sh` does):
+
+   ```sh
+   git -C <layer> add -- config.yaml learned.md
+   git -C <layer> -c user.name=project-delivery -c user.email=project-delivery@localhost \
+     -c commit.gpgsign=false -c core.hooksPath=/dev/null \
+     commit -m "<what> — <why>" -- config.yaml learned.md
+   ```
 
 A rule that the user thinks applies to everyone becomes a suggestion for the
 base repository, not a silent change.

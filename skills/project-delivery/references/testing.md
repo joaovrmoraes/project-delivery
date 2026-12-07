@@ -3,9 +3,11 @@
 Tests run before any integration. A lane is tested when all of these hold, in
 this order:
 
-1. **Local CI.** Type-check, lint, build and every step of the project's CI,
-   run locally. Read the CI configuration and reproduce its steps, so an error
-   never reaches the repository for the cloud CI to send back.
+1. **Local CI.** Type-check, lint, build, tests and every other verification
+   step of the project's CI, run locally. Read the CI configuration and
+   reproduce those steps, so an error never reaches the repository for the
+   cloud CI to send back. Never run publish, release, upload, deploy or
+   migration-on-shared-resources steps: they are not verification.
 2. **TDD.** New logic gets its tests first. Bug fixes get a test that fails
    before the fix and passes after.
 3. **End to end.** The e2e suite, plus new e2e cases for the delivered flows.
@@ -21,6 +23,10 @@ cases; the `simulator` runs step 5.
 
 ## Rules
 
+- The run's definition of done (phase 0) decides which checks apply. A check
+  that does not apply to a lane (for example e2e for a documentation-only
+  change) is marked "N/A" in the report with the reason, never silently
+  skipped.
 - Parallel lanes must not clash: give each worktree its own ports, database
   or schema name and container project name, or run the simulation one lane
   at a time and once more on the integrated epic.

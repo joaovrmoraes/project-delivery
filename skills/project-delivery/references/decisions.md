@@ -38,7 +38,7 @@ I propose: <option>, because <one or two lines>.
   the moment. The user decides.
 - Never take the fastest path without the user choosing it.
 - Recommend; never decide product, UX, architecture or data questions for the
-  user.
+  user, beyond the small deferrable details listed above.
 
 ## Recording
 

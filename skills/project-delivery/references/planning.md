@@ -10,9 +10,9 @@
 4. **Dependencies**: which unit waits for which. Show them as a flow:
 
    ```
-   now:        A back end    B front end    C tests (e2e)
-   after A,B:  D review A    E review B
-   after D,E:  F integrate + simulation on the epic branch
+   now:          A back end    B front end    C tests (e2e)
+   after A,B:    D review A    E review B
+   after C,D,E:  F integrate + simulation on the epic branch
    ```
 
 5. **Agent per unit**: from the personal layer's roles (`developer` builds,

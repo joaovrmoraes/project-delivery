@@ -55,7 +55,7 @@ cd project-delivery
 `install.sh`:
 
 - links every skill in `skills/` into each agent it finds (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`). It skips a skill of the same name that it did not install, and tells you;
-- creates your personal layer in `~/.config/project-delivery` from `defaults/`, as its own git repository. An existing layer is kept.
+- creates your personal layer in `~/.config/project-delivery` from `skills/project-delivery/defaults/`, as its own git repository. An existing layer is kept. The layer must not live inside another git repository.
 
 Using another agent? Link or copy the folders in `skills/` to wherever it loads skills from.
 
@@ -91,17 +91,17 @@ Change settings any time: "change my project-delivery settings" or "run the proj
 | Undo one change | `git -C ~/.config/project-delivery revert <commit>` |
 | Reset the layer to the defaults | `./install.sh --reset` (earlier versions stay in its history) |
 | Check the installer | `tests/install-test.sh` |
-| Uninstall | Remove the links: `rm ~/.{claude,codex,gemini}/skills/{project-delivery,orca-best-practices,oss-skill-due-diligence}`. Delete `~/.config/project-delivery` only if you also want to drop your layer |
+| Uninstall | `./install.sh --uninstall` removes only the links this clone created. Delete `~/.config/project-delivery` yourself only if you also want to drop your layer |
 
 ## Layout
 
 ```
 skills/
-  project-delivery/       the delivery method: SKILL.md plus references/ loaded on demand
+  project-delivery/       the delivery method: SKILL.md, references/ loaded on demand,
+                          defaults/ (base personal layer: config.yaml, learned.md)
   orca-best-practices/    operating practices for the Orca IDE; one such skill per IDE
   oss-skill-due-diligence/  vets libraries and third-party skills before adoption
-defaults/                 base personal layer: config.yaml, learned.md
-install.sh                links the skills and creates or resets the personal layer
+install.sh                links the skills; creates, resets or uninstalls
 tests/                    self-check for install.sh
 ```
 

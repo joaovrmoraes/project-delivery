@@ -21,15 +21,28 @@ layer="$home/.config/project-delivery"
 
 echo "- custom rule — test (2026-01-01)" >> "$layer/learned.md"
 echo "TOKEN=x" > "$layer/secret.env"
+echo "TOKEN=y" > "$layer/staged.env"; git -C "$layer" add staged.env  # already staged by the user
 run
 grep -q "custom rule" "$layer/learned.md" || fail "reinstall overwrote the layer"
 
+echo "keep me" > "$home/external.yaml"; rm "$layer/config.yaml"; ln -s "$home/external.yaml" "$layer/config.yaml"
 run --reset
 grep -q "custom rule" "$layer/learned.md" && fail "reset kept the custom rule"
 [[ "$(git -C "$layer" log -p)" == *"custom rule"* ]] || fail "reset lost the history"  # no pipe: grep -q + pipefail = SIGPIPE
-[[ -z "$(git -C "$layer" ls-files secret.env)" ]] || fail "committed a file that is not part of the layer"
+[[ -z "$(git -C "$layer" ls-tree -r --name-only HEAD -- secret.env staged.env)" ]] || fail "committed a file that is not part of the layer"
+[[ "$(cat "$home/external.yaml")" == "keep me" ]] || fail "reset wrote through a symlink"
+[[ ! -L "$layer/config.yaml" ]] || fail "reset kept the symlink"
 
 run --rest && fail "accepted an unknown argument"
 PROJECT_DELIVERY_HOME=relative HOME="$home" "$repo/install.sh" >/dev/null 2>&1 && fail "accepted a relative layer path"
+PROJECT_DELIVERY_HOME="$repo/layer" HOME="$home" "$repo/install.sh" >/dev/null 2>&1 && fail "accepted a layer inside the clone"
+mkdir -p "$home/dotfiles" && git -C "$home/dotfiles" init -q
+PROJECT_DELIVERY_HOME="$home/dotfiles/pd" HOME="$home" "$repo/install.sh" >/dev/null 2>&1 && fail "accepted a layer inside another repo"
+
+mkdir -p "$home/.claude/skills/foreign" && ln -s /elsewhere/skills/x "$home/.claude/skills/other-link"
+run --uninstall
+[[ ! -e "$home/.claude/skills/project-delivery" && ! -L "$home/.codex/skills/project-delivery" ]] || fail "uninstall left our links"
+[[ -d "$home/.codex/skills/orca-best-practices" && -L "$home/.claude/skills/other-link" ]] || fail "uninstall removed foreign skills"
+[[ -d "$layer/.git" ]] || fail "uninstall removed the layer"
 
 echo "ok"

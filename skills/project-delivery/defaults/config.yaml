@@ -26,7 +26,7 @@ memory:
 kit:
   emil:                    { source: emilkowalski/skills,                      enabled: false }
   impeccable:              { source: pbakaus/impeccable,                       enabled: false }
-  web-interface-guidelines: { source: vercel-labs/web-interface-guidelines,    enabled: false }
+  web-design-guidelines:   { source: vercel-labs/agent-skills,                 enabled: false }
   designer-skills:         { source: Owl-Listener/designer-skills,             enabled: false }
   dashboard-design:        { source: abdiraimov-otabek/dashboard-design-skill, enabled: false }
   pixel2motion:            { source: nolangz/pixel2motion,                     enabled: false }

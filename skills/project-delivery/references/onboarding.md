@@ -32,8 +32,9 @@ Find it (`$PROJECT_DELIVERY_HOME`, else `${XDG_CONFIG_HOME:-~/.config}/project-d
 - Found: say where, and go on.
 - Missing: find the repository through the skill's own folder (it is usually
   a link into the clone) and offer to run its `install.sh`. If the user prefers
-  not to, offer to create the folder with `config.yaml` and `learned.md` copied
-  from the repository's `defaults/`, and `git init` it.
+  not to, or the skill was copied without its repository, offer to create the
+  folder with `config.yaml` and `learned.md` copied from this skill's own
+  `defaults/` folder, and `git init` it.
 - Ask whether they want a custom name or place for the layer (for example
   `~/.config/<handle>-project-delivery`). If yes, tell them to set
   `PROJECT_DELIVERY_HOME` in their shell profile; you do not edit shell
@@ -55,7 +56,7 @@ and mark the unverified ones.
 - With a single agent, every role uses it. The two reviewers should then use
   two different models when the agent offers them. If it offers only one, say
   that the reviews will still run in separate contexts but are less
-  independent.
+  independent, and record the user's choice; `review.md` accepts it.
 - The orchestrator is the agent the user opens. Its entry records their
   preference; it does not switch the running session.
 

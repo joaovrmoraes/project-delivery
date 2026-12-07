@@ -14,7 +14,7 @@ stays installed but is not used.
 |---|---|---|
 | Front end | UI polish, motion, gestures, library choice | `emilkowalski/skills` |
 | Front end | UX critique and visual review | `pbakaus/impeccable` |
-| Front end | UI code review by file and line | `vercel-labs/web-interface-guidelines` |
+| Front end | UI code review by file and line (`web-design-guidelines`) | `vercel-labs/agent-skills` |
 | Front end | Research, UX, design system, handoff | `Owl-Listener/designer-skills` |
 | Front end | Dashboards with checked numbers | `abdiraimov-otabek/dashboard-design-skill` |
 | Front end | SVG logo motion | `nolangz/pixel2motion` |
@@ -65,8 +65,10 @@ Searching for or recommending a skill does not authorize installing it.
 ## Disabling
 
 "Stop using X" means: set `enabled: false` for X in the personal layer (ask
-first, as with every layer change) and stop calling it. Uninstalling is a
-separate step, done only if the user asks.
+first, as with every layer change) and stop calling it. The flag does not stop
+hooks or plugins that X registered in an agent: list them and offer to disable
+them in that agent's own settings, asking first. Uninstalling is a separate
+step, done only if the user asks.
 
 ## Adding
 
