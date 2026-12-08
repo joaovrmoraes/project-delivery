@@ -100,6 +100,11 @@ created first with an explicit `--parent-worktree`, then given its worker.
   They pile up fast.
 - Before closing a run, stop by PID every local server and watcher it started
   (for example a static server used to check an HTML report).
+- Scratch copies (a reviewer's checkout with its install, test output) go on
+  disk next to the project's worktrees, never in `/tmp`: it is often a small
+  in-memory filesystem, and a few parallel installs fill it and stop every
+  agent on the machine. The worker that made a copy deletes it when its
+  report is written; at close, remove any copy the run left behind.
 
 ## Sandbox limits
 
