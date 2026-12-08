@@ -53,6 +53,11 @@ surprise.
 6. **Size.** For a small, single-lane change, propose the light path: no
    worktrees, one worker or none, the same tests, and ask whether both reviews
    still run. The user decides.
+7. **Leftovers.** List the worktrees, terminals and workers earlier runs left
+   in this repository. Offer to remove the ones whose branch is merged or whose
+   pull request is closed (a squash merge is not an ancestor: check the pull
+   request) and that have no uncommitted changes. Show the rest; remove
+   nothing without the user's yes.
 
 ## Phases
 
@@ -63,13 +68,13 @@ messages: `[read]`, `[plan]`, `[approval]`, `[build]`, `[test]`, `[review]`,
 | # | Phase | Done when |
 |---|---|---|
 | 0 | **Read the project** (`references/project-baseline.md`) | Baseline summarized; specs vs code mismatches, library and style findings and conflicts with the request presented; definition of done found, or the closest one found, shown and confirmed with the user |
-| 1 | **Plan** (`references/planning.md`) | Deliverable, micro-deliverables, parallel lanes, dependencies and estimate written; critical decisions listed; ADR and PRD asked |
-| 2 | **Approval** | **Stop and wait.** The user approved the plan and answered every critical decision |
+| 1 | **Plan** (`references/planning.md`) | Deliverable, micro-deliverables, parallel lanes, dependencies and estimate written; execution approach recommended with a reason for each choice; critical decisions listed; ADR and PRD asked |
+| 2 | **Approval** | **Stop and wait.** The user approved the plan and the execution approach, and answered every critical decision |
 | 3 | **Build in parallel** (`references/worker-spec.md`) | The lane's worker reported done in its own worktree, with the tests it wrote first passing |
 | 4 | **Test** (`references/testing.md`) | The checks the run's definition of done requires (local CI, unit and e2e tests, simulation) passed, or are marked N/A with a reason, with commands and output recorded as evidence |
 | 5 | **Review** (`references/review.md`) | Both reviewers report no open P1 to P3 finding |
-| 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch; any conflict resolution reviewed; local CI and the simulation pass again on the epic |
-| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; worktrees and terminals cleaned up; estimate vs actual and token usage recorded |
+| 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch, each lane's worktree and terminal closed right after its merge; any conflict resolution reviewed; local CI and the simulation pass again on the epic |
+| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; no worktree, terminal, worker, server or scratch copy of this run left, checked by listing them; estimate vs actual and token usage recorded |
 
 Large deliveries use three levels: epic (0), stories (1) and tasks (2),
 merging up one level at a time (`references/intake-and-branching.md`).

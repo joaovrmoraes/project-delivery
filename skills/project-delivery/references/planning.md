@@ -15,11 +15,17 @@
    after C,D,E:  F integrate + simulation on the epic branch
    ```
 
-5. **Agent per unit**: from the personal layer's roles (`developer` builds,
-   `tester` writes e2e tests, `simulator` runs the simulation, `reviewer_a` and
+5. **Execution approach**: you have read the project and know more about the
+   work than a default does, so recommend how to run it and ask whether the
+   user agrees. Cover the lane split and how many workers run at once, the
+   agent and model per unit, the review depth per unit (by risk), worktrees or
+   one checkout, and the tools. Give one line of reason for each choice. The
+   personal layer's roles are the defaults (`developer` builds, `tester`
+   writes e2e tests, `simulator` runs the simulation, `reviewer_a` and
    `reviewer_b` review, `research` investigates; front-end units use
-   `frontend_developer` when it is set), or a cheaper or stronger choice when
-   the unit justifies it.
+   `frontend_developer` when it is set). Pick a cheaper or stronger one when
+   the unit justifies it, and name every departure from the defaults or from
+   a learned rule, so the user can accept or overturn it.
 6. **Estimate**: give your own estimate and its basis, counting agent build
    time, test runs, review rounds and orchestration overhead. When you have no
    basis, say so and give your best guess anyway. At close, record estimate vs

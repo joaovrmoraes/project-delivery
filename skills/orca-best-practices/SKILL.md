@@ -97,7 +97,9 @@ created first with an explicit `--parent-worktree`, then given its worker.
 - Do not kill by pattern (`pkill -f`): it can hit unrelated processes. Kill and
   wait by PID.
 - Close tabs, terminals and worktrees right after their branch is merged.
-  They pile up fast.
+  They pile up fast. Closing is not done until a listing shows it:
+  `orca worktree list` has no child of the run's worktree and
+  `orca orchestration worker-list --terminal-state reclaimable` is empty.
 - Before closing a run, stop by PID every local server and watcher it started
   (for example a static server used to check an HTML report).
 - Scratch copies (a reviewer's checkout with its install, test output) go on
