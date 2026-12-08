@@ -51,8 +51,14 @@ Scenario: <input or state> → <wrong result>
 
 Reviewers do not vote. They bring different facts. The orchestrator merges both
 lists, removes duplicates, and dispatches one worker to fix every P1 to P3.
-After the fix, the changed parts are reviewed again. Two failed fix rounds:
-stop and ask the user.
+After the fix, the changed parts are reviewed again.
+
+- **Same family twice:** if the second review finds the same kind of problem
+  in the same area (for example race conditions in one piece of state), stop
+  patching. Name the root cause and prefer the fix that deletes code or
+  removes the mechanism over a new layer on top of it.
+- **Two failed fix rounds:** stop and ask the user, with options: the root
+  cause fix, the patch, or merge with the findings logged as known issues.
 
 ## Supporting skills
 

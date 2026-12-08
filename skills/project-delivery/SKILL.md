@@ -69,7 +69,7 @@ messages: `[read]`, `[plan]`, `[approval]`, `[build]`, `[test]`, `[review]`,
 | 4 | **Test** (`references/testing.md`) | The checks the run's definition of done requires (local CI, unit and e2e tests, simulation) passed, or are marked N/A with a reason, with commands and output recorded as evidence |
 | 5 | **Review** (`references/review.md`) | Both reviewers report no open P1 to P3 finding |
 | 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch; any conflict resolution reviewed; local CI and the simulation pass again on the epic |
-| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; worktrees and terminals cleaned up; estimate vs actual recorded |
+| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; worktrees and terminals cleaned up; estimate vs actual and token usage recorded |
 
 Large deliveries use three levels: epic (0), stories (1) and tasks (2),
 merging up one level at a time (`references/intake-and-branching.md`).
@@ -129,3 +129,4 @@ repeated, contradictory or no longer used.
 | `references/memory.md` | Saving memories |
 | `references/kit.md` | Supporting skills: install, use, disable |
 | `references/personal-layer.md` | Personal layer: create, learn, version, reset |
+| `scripts/usage.py` | Token usage per role and model, for the closing report |

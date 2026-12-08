@@ -108,11 +108,12 @@ Change settings any time: "change my project-delivery settings" or "run the proj
 ```
 skills/
   project-delivery/       the delivery method: SKILL.md, references/ loaded on demand,
-                          defaults/ (base personal layer: config.yaml, learned.md)
+                          defaults/ (base personal layer: config.yaml, learned.md),
+                          scripts/usage.py (token usage per role, from local agent logs)
   orca-best-practices/    operating practices for the Orca IDE; one such skill per IDE
   oss-skill-due-diligence/  vets libraries and third-party skills before adoption
 install.sh                links the skills; creates, resets or uninstalls
-tests/                    self-check for install.sh
+tests/                    self-checks for install.sh and scripts/usage.py
 ```
 
 ## License

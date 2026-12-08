@@ -19,5 +19,9 @@ report.
 - Deferred decisions taken, for the user to confirm or overturn.
 - Open issues and follow-ups.
 - Estimate vs actual time.
+- Token usage from `scripts/usage.py <project> --since <run date>`: rows are
+  per worktree and model; map them to roles with the plan, and name the
+  largest consumer and why. Add the agents' own cost counters and usage
+  limits when they show them.
 - Next step: the epic branch is ready for the user to merge into the chosen
   environment branch.

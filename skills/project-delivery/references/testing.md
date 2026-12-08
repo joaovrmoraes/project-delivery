@@ -32,6 +32,11 @@ cases; the `simulator` runs step 5.
   at a time and once more on the integrated epic.
 - Never point a local run at production resources unless the user decided so
   at intake.
+- Tool output folders (for example `.playwright-mcp/`, screenshots, traces)
+  go in `.git/info/exclude` or the project's ignore file, never in a commit.
+- Before closing, follow the README from a clean checkout: install, seed or
+  sample data, run, sign in with the demo account if there is one. A step the
+  README misses is a finding.
 - When a test passed against a fake or a mock, validate the design against
   real data in read-only mode before closing it, when that is possible and
   allowed.

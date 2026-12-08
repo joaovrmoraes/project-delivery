@@ -44,6 +44,9 @@ repeat across runs:
    ```
 
 4. If the layer has a remote, push after the commit (`git -C <layer> push`).
+   The layer is not the project: a "never push" about the project does not
+   stop the layer's push, and the layer's push never touches the project. If
+   the user's words could mean both, ask once and remember the answer.
 
 A rule that the user thinks applies to everyone becomes a suggestion for the
 base repository, not a silent change.

@@ -76,6 +76,16 @@ created first with an explicit `--parent-worktree`, then given its worker.
 - Keep a background watcher until the worker's log shows its exit marker
   (for example `exit=`). Wait on messages; read a worker's full output only
   when it has gone silent.
+- Wake only for work: wait with
+  `check --wait --types "worker_done,escalation,question"`, so heartbeats do
+  not end the wait. Heartbeats are liveness checks: look at them only when a
+  worker has been silent past the expected time.
+- If the IDE still notifies you of a heartbeat, ack it in one command, with no
+  commentary and no file reads. Every wake re-reads the whole context; in a
+  measured run, heartbeat acks were the largest single cost.
+- Keep the orchestrator's context lean: state lives in the run files, workers
+  and subagents do the reading, and you compact or clear between phases when
+  the agent supports it. Context size multiplies the cost of every wake.
 
 ## Processes and terminals
 
