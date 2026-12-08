@@ -37,4 +37,6 @@ out="$(HOME="$H" python3 -I "$ROOT/skills/project-delivery/scripts/usage.py" dem
 grep -q -E 'IDE notice +1 +2 +6\.00M +86%' <<<"$out" || { echo "IDE wake row wrong:"; echo "$out"; exit 1; }
 grep -q -E 'person +1 +1 +1\.00M' <<<"$out" || { echo "person wake row wrong:"; echo "$out"; exit 1; }
 grep -q 'over 5 min: 1, over 1 h: 0' <<<"$out" || { echo "gap count wrong:"; echo "$out"; exit 1; }
+out="$(HOME="$H" python3 -I "$ROOT/skills/project-delivery/scripts/usage.py" demo.app --session w --wakes)"
+grep -q -E '\(main checkout\) +opus +3 ' <<<"$out" || { echo "--session filter wrong:"; echo "$out"; exit 1; }
 echo ok

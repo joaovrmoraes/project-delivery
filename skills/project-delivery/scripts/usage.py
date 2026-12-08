@@ -5,8 +5,10 @@ Reads the local session logs of Claude Code (~/.claude/projects) and Codex
 (~/.codex/sessions). Prints tokens only: prices change, so cost is left to the
 agent's own counters. Gemini CLI logs are not read yet.
 
-Usage: usage.py <project-name> [--since YYYY-MM-DD] [--wakes]
+Usage: usage.py <project-name> [--since YYYY-MM-DD] [--session ID] [--wakes]
   <project-name>  a substring of the project's and its worktrees' paths
+  --session ID    only Claude Code sessions whose id starts with ID (a repo
+                  used by several sessions keeps them all in one folder)
   --wakes         also show what woke the orchestrator (Claude Code in the
                   main checkout): wakes, calls and cache tokens per cause
 
@@ -23,7 +25,7 @@ def slug(project):
     # Claude Code names project folders after the path with every non-alphanumeric character as "-"
     return re.sub(r"[^A-Za-z0-9]", "-", project)
 
-def claude(project, since):
+def claude(project, since, session=None):
     rows = collections.defaultdict(collections.Counter)
     for d in glob.glob(os.path.expanduser("~/.claude/projects/*")):
         name = os.path.basename(d)
@@ -32,6 +34,8 @@ def claude(project, since):
         where = name.split(slug(project), 1)[1].strip("-") or "(main checkout)"
         calls = {}  # message id -> (model, usage); a call is logged once per content block, last one wins
         for f in glob.glob(f"{d}/**/*.jsonl", recursive=True):
+            if session and not os.path.relpath(f, d).startswith(session):
+                continue
             for line in open(f, errors="ignore"):
                 if '"usage"' not in line:
                     continue
@@ -42,6 +46,8 @@ def claude(project, since):
                 except (ValueError, KeyError, TypeError):
                     continue
                 if not isinstance(usage, dict) or (since and str(rec.get("timestamp", ""))[:10] < since):
+                    continue
+                if msg.get("model") == "<synthetic>":  # local error notices, not API calls
                     continue
                 calls[msg.get("id") or id(usage)] = (msg.get("model", "?"), usage)
         for model, usage in calls.values():
@@ -108,7 +114,7 @@ def text_of(content):
         return " ".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text")
     return ""
 
-def wakes(project, since):
+def wakes(project, since, session=None):
     """What woke the orchestrator, from Claude Code logs of the main checkout."""
     rows = collections.defaultdict(collections.Counter)
     ttl = collections.Counter()
@@ -116,6 +122,8 @@ def wakes(project, since):
         if not os.path.basename(d).endswith(slug(project)):
             continue
         for f in glob.glob(f"{d}/*.jsonl"):
+            if session and not os.path.basename(f).startswith(session):
+                continue
             cause, calls, last = None, {}, None
             for line in open(f, errors="ignore"):
                 try:
@@ -154,10 +162,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project")
     ap.add_argument("--since", help="YYYY-MM-DD in UTC, inclusive")
+    ap.add_argument("--session", help="Claude Code session id or its prefix")
     ap.add_argument("--wakes", action="store_true", help="also show what woke the orchestrator")
     a = ap.parse_args()
 
-    rows = claude(a.project, a.since)
+    rows = claude(a.project, a.since, a.session)
     if rows:
         print("Claude Code")
         print(f"  {'where':22} {'model':20} {'calls':>6} {'input':>8} {'cache_w':>8} {'cache_r':>8} {'output':>8}")
@@ -174,7 +183,7 @@ def main():
         if limit and limit[1]:
             print(f"  Codex limit: {limit[1].get('used_percent')}% used (window {limit[1].get('window_minutes')} min) at {limit[0]}")
     if a.wakes:
-        wrows, ttl = wakes(a.project, a.since)
+        wrows, ttl = wakes(a.project, a.since, a.session)
         if wrows:
             total = sum(c["cache_read"] for c in wrows.values()) or 1
             print("Orchestrator wakes (Claude Code, main checkout)")
