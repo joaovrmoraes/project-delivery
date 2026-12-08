@@ -24,4 +24,17 @@ out="$(HOME="$H" python3 -I "$ROOT/skills/project-delivery/scripts/usage.py" dem
 grep -q -E 'opus +1 +0\.00M +0\.00M +0\.00M +2\.00M$' <<<"$out" || { echo "claude row wrong:"; echo "$out"; exit 1; }
 grep -q -E 'demo\.app +sol +1 +2\.00M' <<<"$out" || { echo "codex sol row wrong:"; echo "$out"; exit 1; }
 grep -q -E 'demo\.app +astra +1 +4\.00M' <<<"$out" || { echo "codex astra row wrong:"; echo "$out"; exit 1; }
+# Orchestrator wakes: a person, then an IDE notice, then a tool result that continues the notice's wake
+cat > "$H/.claude/projects/-work-demo-app/w.jsonl" <<'J'
+{"timestamp":"2026-01-02T11:00:00Z","type":"user","message":{"content":"build the thing"}}
+{"timestamp":"2026-01-02T11:00:05Z","type":"assistant","message":{"id":"w1","model":"opus","usage":{"cache_read_input_tokens":1000000,"cache_creation_input_tokens":0}}}
+{"timestamp":"2026-01-02T11:10:00Z","type":"user","message":{"content":"You have 1 orchestration message."}}
+{"timestamp":"2026-01-02T11:10:05Z","type":"assistant","message":{"id":"w2","model":"opus","usage":{"cache_read_input_tokens":3000000,"cache_creation_input_tokens":0,"cache_creation":{"ephemeral_1h_input_tokens":0}}}}
+{"timestamp":"2026-01-02T11:10:06Z","type":"user","message":{"content":[{"type":"tool_result","content":"ok"}]}}
+{"timestamp":"2026-01-02T11:10:09Z","type":"assistant","message":{"id":"w3","model":"opus","usage":{"cache_read_input_tokens":3000000,"cache_creation_input_tokens":0}}}
+J
+out="$(HOME="$H" python3 -I "$ROOT/skills/project-delivery/scripts/usage.py" demo.app --since 2026-01-02 --wakes)"
+grep -q -E 'IDE notice +1 +2 +6\.00M +86%' <<<"$out" || { echo "IDE wake row wrong:"; echo "$out"; exit 1; }
+grep -q -E 'person +1 +1 +1\.00M' <<<"$out" || { echo "person wake row wrong:"; echo "$out"; exit 1; }
+grep -q 'over 5 min: 1, over 1 h: 0' <<<"$out" || { echo "gap count wrong:"; echo "$out"; exit 1; }
 echo ok

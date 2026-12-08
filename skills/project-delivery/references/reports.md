@@ -21,7 +21,9 @@ report.
 - Estimate vs actual time.
 - Token usage from `scripts/usage.py <project> --since <run date>`: rows are
   per worktree and model; map them to roles with the plan, and name the
-  largest consumer and why. Add the agents' own cost counters and usage
-  limits when they show them.
+  largest consumer and why. Add `--wakes` to show what woke the orchestrator
+  (person, IDE notices, background tasks) and its cache use; IDE notices
+  should be a small share. Add the agents' own cost counters and usage limits
+  when they show them.
 - Next step: the epic branch is ready for the user to merge into the chosen
   environment branch.
