@@ -91,8 +91,9 @@ for the others.
 
 - Read enough to plan and route; workers do the building. Questions about a
   worker's delivery go to that worker first.
-- Use the IDE's own orchestration tooling and its practices skill when one
-  exists (for Orca: `orchestration`, `orca-cli`, `orca-best-practices`).
+- Use the IDE's own orchestration tooling and load its practices skill before
+  the first dispatch (for Orca: `orchestration`, `orca-cli`,
+  `orca-best-practices`).
   Without one, create each lane's worktree with `git worktree add`, start the
   role's agent non-interactively inside it (for example `codex exec`,
   `claude -p`, `gemini -p`) with the spec, and wait for its process and report.

@@ -81,8 +81,12 @@ created first with an explicit `--parent-worktree`, then given its worker.
   not end the wait. Heartbeats are liveness checks: look at them only when a
   worker has been silent past the expected time.
 - If the IDE still notifies you of a heartbeat, ack it in one command, with no
-  commentary and no file reads. Every wake re-reads the whole context; in a
-  measured run, heartbeat acks were the largest single cost.
+  commentary and no file reads. Orca sends heartbeats on its own cadence, so
+  the ack is the only lever; every wake re-reads the whole context, and in
+  measured runs heartbeat wakes were a large share of the orchestrator's cost.
+- After a usage limit or a credit reset, check each worker's actual model
+  before trusting its output: an agent can fall back to a smaller model
+  without saying so.
 - Keep the orchestrator's context lean: state lives in the run files, workers
   and subagents do the reading, and you compact or clear between phases when
   the agent supports it. Context size multiplies the cost of every wake.
@@ -94,6 +98,8 @@ created first with an explicit `--parent-worktree`, then given its worker.
   wait by PID.
 - Close tabs, terminals and worktrees right after their branch is merged.
   They pile up fast.
+- Before closing a run, stop by PID every local server and watcher it started
+  (for example a static server used to check an HTML report).
 
 ## Sandbox limits
 
