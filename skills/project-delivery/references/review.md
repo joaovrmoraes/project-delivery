@@ -24,6 +24,9 @@ reviewers read the right base.
 - Separate contexts: neither knows about the other, and neither sees the
   build conversation.
 - They only review. They change no files and report back to the orchestrator.
+- Give both the project's own rules: its agent instruction files
+  (`AGENTS.md`, `CLAUDE.md` and similar), the conventions phase 0 found, and
+  any review skill the project ships. A departure from them is a P3.
 - Both look at everything that changed, plus the code it affects, on the same
   points:
   - does it break anything;

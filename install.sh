@@ -16,6 +16,31 @@ layer="${PROJECT_DELIVERY_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/project-delive
 [[ "$layer" == /* ]] || die "PROJECT_DELIVERY_HOME must be an absolute path: $layer"
 layer_files=(config.yaml learned.md)
 
+# Claude Code: after a compaction, remind the session of an open run (gate.py remind).
+# The hook is identified by the script path, so a reinstall replaces it and --uninstall removes it.
+claude_hook() {  # $1: add or remove
+  local settings="$HOME/.claude/settings.json"
+  [[ -d "$HOME/.claude" ]] || return 0
+  command -v python3 >/dev/null || { echo "python3 not found: compaction reminder not installed" >&2; return 0; }
+  python3 -I - "$1" "$settings" "$repo/skills/project-delivery/scripts/gate.py" <<'PY'
+import copy, json, os, sys
+action, path, script = sys.argv[1:]
+d = json.loads((open(path).read() if os.path.exists(path) else "") or "{}")
+before = copy.deepcopy(d)
+starts = d.setdefault("hooks", {}).setdefault("SessionStart", [])
+starts[:] = [e for e in starts if not any(script in h.get("command", "") for h in e.get("hooks", []))]
+if action == "add":
+    starts.append({"matcher": "compact", "hooks": [{"type": "command", "command": f"python3 -I '{script}' remind"}]})
+if not starts:
+    del d["hooks"]["SessionStart"]
+if not d["hooks"]:
+    del d["hooks"]
+if d != before:  # rewrite only on a real change, never just to reformat
+    open(path, "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+    print(("added" if action == "add" else "removed") + " the compaction reminder hook in " + path)
+PY
+}
+
 if [[ "$*" == "--uninstall" ]]; then
   for agent in "${agents[@]}"; do
     for link in "$HOME/.$agent/skills"/*; do
@@ -23,6 +48,7 @@ if [[ "$*" == "--uninstall" ]]; then
       rm "$link"; echo "removed $(basename "$link") from $agent"
     done
   done
+  claude_hook remove
   echo "personal layer kept at $layer (delete it yourself if you want it gone)"
   exit 0
 fi
@@ -72,6 +98,8 @@ for agent in "${agents[@]}"; do
     fi
   done
 done
+
+claude_hook add
 
 if layer_ok; then
   echo "personal layer kept at $layer"

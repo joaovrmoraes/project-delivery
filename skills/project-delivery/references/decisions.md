@@ -6,7 +6,8 @@
 - Public API contract.
 - Authentication and permissions.
 - Database, cloud, infra, or anything touching sensitive or personal data.
-- Large new dependency.
+- Large new dependency. Every other new or upgraded package still needs a
+  due-diligence pass and a place in the plan's approved list (`planning.md`).
 - Recurring cost.
 
 Raise these in the plan, before the build. If one appears mid-build, pause the

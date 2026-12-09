@@ -8,7 +8,11 @@ fail() { echo "FAIL: $1" >&2; exit 1; }
 
 mkdir -p "$home/.claude/skills" "$home/.codex/skills/orca-best-practices"  # codex has a foreign skill with our name
 ln -s /nonexistent/skills/project-delivery "$home/.claude/skills/project-delivery"  # dead link from a moved clone
+echo '{"model":"x","hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"other"}]}]}}' > "$home/.claude/settings.json"
 run
+run  # a reinstall must not add the hook twice
+hooks() { python3 -c 'import json,sys; print(" ".join(h["command"] for e in json.load(open(sys.argv[1]))["hooks"]["SessionStart"] for h in e["hooks"]))' "$home/.claude/settings.json"; }
+[[ "$(hooks)" == "other python3 -I '$repo/skills/project-delivery/scripts/gate.py' remind" ]] || fail "compaction hook: $(hooks)"
 
 [[ "$(readlink "$home/.claude/skills/project-delivery")" == "$repo/skills/project-delivery" ]] || fail "dead link not replaced"
 [[ -L "$home/.codex/skills/project-delivery" ]] || fail "codex link"
@@ -44,5 +48,6 @@ run --uninstall
 [[ ! -e "$home/.claude/skills/project-delivery" && ! -L "$home/.codex/skills/project-delivery" ]] || fail "uninstall left our links"
 [[ -d "$home/.codex/skills/orca-best-practices" && -L "$home/.claude/skills/other-link" ]] || fail "uninstall removed foreign skills"
 [[ -d "$layer/.git" ]] || fail "uninstall removed the layer"
+[[ "$(hooks)" == "other" ]] || fail "uninstall left our hook or removed a foreign one: $(hooks)"
 
 echo "ok"

@@ -30,9 +30,22 @@
    time, test runs, review rounds and orchestration overhead. When you have no
    basis, say so and give your best guess anyway. At close, record estimate vs
    actual so future estimates improve.
-7. **Critical decisions** that must be answered before the build
+7. **Packages**: every new or upgraded package the work needs, each with its
+   due-diligence result (`kit.md`), small ones included. Once approved they go
+   into `run.json`'s `approved_packages`; `gate.py` fails a lane that adds
+   anything else.
+8. **Critical decisions** that must be answered before the build
    (`decisions.md`).
-8. **Deferrable decisions** you expect to take during the build.
+9. **Deferrable decisions** you expect to take during the build.
+
+## At approval
+
+Write `run.json` in the run's state folder,
+`${XDG_STATE_HOME:-~/.local/state}/project-delivery/<project>/<run>/`, even
+when the plan itself lives in the project: the gates and the compaction
+reminder look for it there. Its format is in the header of `scripts/gate.py`.
+Record every server you start in `pids` and every scratch copy in `scratch`
+as you go.
 
 ## Ask, together with the plan
 

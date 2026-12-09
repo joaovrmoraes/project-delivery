@@ -34,6 +34,9 @@ summary, open questions, deferred decisions taken.
 - Write tests first for new logic; run the test commands before reporting done.
 - Critical decision (schema, API contract, auth, data, infra, big dependency,
   recurring cost): stop and ask the orchestrator.
+- Packages: add or upgrade only these: <approved packages>. Need another one?
+  Stop and ask the orchestrator; the lane's gate fails on any other.
+- Install nothing outside this worktree (no global installs, no `curl | sh`).
 - Do not write to any memory store, notes app or knowledge base.
 - Do not push, open PRs, or merge into any environment branch.
 - Never print secrets; filter the output of tools that may echo credentials.
@@ -45,5 +48,7 @@ summary, open questions, deferred decisions taken.
 - Parallel workers never own overlapping paths.
 - Pass long specs through a file or a quoted heredoc, and check their size
   before dispatching.
+- Fill `<approved packages>` from `run.json`; write "none" when the lane adds
+  none.
 - If the agent is sandboxed and cannot commit or run the full suite, the
   orchestrator does it after the worker finishes.

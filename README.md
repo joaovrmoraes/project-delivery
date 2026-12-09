@@ -65,6 +65,7 @@ cd project-delivery
 `install.sh`:
 
 - links every skill in `skills/` into each agent it finds (`~/.claude/skills`, `~/.codex/skills`, `~/.gemini/skills`). It skips a skill of the same name that it did not install, and tells you;
+- adds a Claude Code `SessionStart` hook (on compaction only) that reminds the session of an open delivery run in its repository, so the skill is reloaded after a compaction. `--uninstall` removes it;
 - creates your personal layer in `~/.config/project-delivery` from `skills/project-delivery/defaults/`, as its own git repository. An existing layer is kept. The layer must not live inside another git repository.
 
 Using another agent? Link or copy the folders in `skills/` to wherever it loads skills from.
@@ -100,7 +101,7 @@ Change settings any time: "change my project-delivery settings" or "run the proj
 | See every change to your layer | `git -C ~/.config/project-delivery log` |
 | Undo one change | `git -C ~/.config/project-delivery revert <commit>` |
 | Reset the layer to the defaults | `./install.sh --reset` (earlier versions stay in its history) |
-| Check the installer | `tests/install-test.sh` |
+| Check the installer and scripts | `tests/install-test.sh`, `tests/gate-test.sh`, `tests/usage-test.sh` |
 | Uninstall | `./install.sh --uninstall` removes only the links this clone created. Delete `~/.config/project-delivery` yourself only if you also want to drop your layer |
 
 ## Layout
@@ -109,11 +110,12 @@ Change settings any time: "change my project-delivery settings" or "run the proj
 skills/
   project-delivery/       the delivery method: SKILL.md, references/ loaded on demand,
                           defaults/ (base personal layer: config.yaml, learned.md),
-                          scripts/usage.py (token usage per role, from local agent logs)
+                          scripts/usage.py (token usage per role, from local agent logs),
+                          scripts/gate.py (phase gates 3, 6 and 7; compaction reminder)
   orca-best-practices/    operating practices for the Orca IDE; one such skill per IDE
   oss-skill-due-diligence/  vets libraries and third-party skills before adoption
 install.sh                links the skills; creates, resets or uninstalls
-tests/                    self-checks for install.sh and scripts/usage.py
+tests/                    self-checks for install.sh and the scripts
 ```
 
 ## License

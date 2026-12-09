@@ -10,7 +10,8 @@ answer; lead with what you found ("I saw X in `path`; ...?").
 - Specs, PRDs, ADRs, system design and architecture docs.
 - Manifests and lockfiles: the libraries and versions actually in use.
 - CI configuration: the exact steps a change must pass.
-- Lint, format and type-check configuration.
+- Lint, format and type-check configuration, and the exact commands that run
+  them: they become `run.json`'s `checks`, which every lane's gate runs.
 - Folder structure and a few representative modules: the architecture style in
   practice (clean architecture, layers, DDD, SOLID, MVC, feature folders...).
 - Front end: design system, tokens, theme, existing components.
