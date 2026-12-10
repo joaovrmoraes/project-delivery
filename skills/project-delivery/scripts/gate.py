@@ -136,6 +136,8 @@ def close(run, run_dir):
     problems += [f"reclaimable worker: {w}" for w in workers or []]
     problems += [f"process still running: {p}" for p in run.get("pids", []) if alive(p)]
     problems += [f"scratch copy still there: {s}" for s in run.get("scratch", []) if os.path.exists(s)]
+    if os.path.exists(os.path.join(run_dir, "handoff.md")):
+        problems.append("handoff.md still there: keep what matters in the report or memory, then delete it")
     report = os.path.join(run_dir, run.get("report", "report.html"))
     if not os.path.isfile(report) or not os.path.getsize(report):
         problems.append(f"no closing report at {report}")

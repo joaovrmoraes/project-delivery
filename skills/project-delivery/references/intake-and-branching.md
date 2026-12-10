@@ -38,7 +38,10 @@ Two shapes. The plan proposes one by size and the user approves it.
   holds: the run folder and `run.json`; the phase reached and the next step;
   what the user approved and decided, with dates; open questions; and every
   standing instruction the user gave in the conversation (what never to
-  publish, what to ask before, what not to touch), word for word.
+  publish, what to ask before, what not to touch), word for word. It is the
+  run's working memory: keep it as `handoff.md` in the run folder, update it
+  at each phase, and delete it at close, once the report and the memory offers
+  have kept what is worth keeping.
 - **Naming**: follow the project's pattern (check `git branch -a` and recent
   merges). With no pattern, propose one, for example
   `<task-id>/<type>/<short-summary>`, and ask.

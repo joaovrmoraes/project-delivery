@@ -46,13 +46,15 @@ grep -q 'worktree still open' <<<"$out" || fail "open worktree not caught" "$out
 out="$(cd "$T/wt-a" && gate remind)"
 grep -q 'run open in this repository' <<<"$out" || fail "remind silent on an open run" "$out"
 
+echo next > "$run/handoff.md"
 out="$(gate close "$run" || true)"
+grep -q 'handoff.md still there' <<<"$out" || fail "leftover handoff not caught" "$out"
 grep -q "process still running: $$" <<<"$out" || fail "live pid not caught" "$out"
 grep -q 'scratch copy still there' <<<"$out" || fail "scratch copy not caught" "$out"
 grep -q 'no closing report' <<<"$out" || fail "missing report not caught" "$out"
 
 g checkout -q epic; g merge -q --no-edit lane/a; g worktree remove "$T/wt-a"
-sed -i "s/\"pids\": \[$$\]/\"pids\": []/" "$run/run.json"; echo done > "$run/report.html"
+sed -i "s/\"pids\": \[$$\]/\"pids\": []/" "$run/run.json"; echo done > "$run/report.html"; rm "$run/handoff.md"
 out="$(gate integrate "$run")" || fail "integrated run should pass" "$out"
 out="$(gate close "$run" 2>&1)" || fail "closed run should pass" "$out"
 grep -q '^ok$' <<<"$out" || fail "expected ok on close" "$out"

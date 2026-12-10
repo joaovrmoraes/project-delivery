@@ -74,7 +74,7 @@ messages: `[read]`, `[plan]`, `[approval]`, `[build]`, `[test]`, `[review]`,
 | 4 | **Test** (`references/testing.md`) | The checks the run's definition of done requires (local CI, unit and e2e tests, simulation) passed, or are marked N/A with a reason, with commands and output recorded as evidence |
 | 5 | **Review** (`references/review.md`) | Both reviewers report no open P1 to P3 finding |
 | 6 | **Integrate** (`references/intake-and-branching.md`) | Lanes merged into the epic branch, each lane's worktree and terminal closed right after its merge; any conflict resolution reviewed; local CI and the simulation pass again on the epic; `gate.py integrate <run>` prints `ok` |
-| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; no worktree, terminal, worker, server or scratch copy of this run left; estimate vs actual and token usage recorded; `gate.py close <run>` prints `ok` |
+| 7 | **Close** (`references/reports.md`) | Report delivered; deferred decisions reviewed with the user; memory and personal-layer updates offered; no worktree, terminal, worker, server, scratch copy or handoff file of this run left; estimate vs actual and token usage recorded; `gate.py close <run>` prints `ok` |
 
 A gate that does not print `ok` is not passed: fix what it lists and run it
 again. Never edit `run.json` to make a gate pass; a change to it (a newly
