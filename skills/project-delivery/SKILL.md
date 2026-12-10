@@ -36,7 +36,9 @@ surprise.
    `learned.md`). If it is missing, or `onboarded` is empty, run the
    onboarding first (`references/onboarding.md`); the user may skip it. Also
    run it whenever the user asks to set up or reconfigure project-delivery.
-2. **Agents and models.** For each role in `config.yaml`, check that its agent
+2. **Agents and models.** Take the inventory of the agent CLIs and models on
+   this machine, and what each model is good for (`references/agents.md`).
+   For each role in `config.yaml`, check that its agent
    CLI is installed and its model is available: the CLI's model list when it
    has one, otherwise a minimal test call. If you cannot verify a model, say it
    is unverified. If one is missing, say so and ask what to use instead,
@@ -140,6 +142,7 @@ repeated, contradictory or no longer used.
 | `references/planning.md` | Phase 1 |
 | `references/decisions.md` | Any decision |
 | `references/intake-and-branching.md` | Start of a run, phase 6 |
+| `references/agents.md` | Start of a run; choosing agent, model and effort per unit |
 | `references/worker-spec.md` | Writing a worker's task |
 | `references/testing.md` | Phase 4, and inside every worker spec |
 | `references/review.md` | Phase 5 |

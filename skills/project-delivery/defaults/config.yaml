@@ -8,15 +8,20 @@ language: ""       # reply language; empty = follow the language the user writes
 
 roles:
   orchestrator: { agent: claude, model: claude-opus-5-5, effort: high }
-  developer:    { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }
+  developer:    { agent: codex,  model: gpt-6.2-sol,     effort: high }
   reviewer_a:   { agent: claude, model: claude-opus-5-5, effort: high }
   reviewer_b:   { agent: codex,  model: gpt-6-astra,     effort: xhigh }
-  tester:       { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }
-  simulator:    { agent: codex,  model: gpt-6.2-sol,     effort: xhigh }
+  tester:       { agent: codex,  model: gpt-6.2-sol,     effort: high }
+  simulator:    { agent: codex,  model: gpt-6.2-sol,     effort: medium }
   research:     { agent: codex,  model: gpt-6.2-sol,     effort: high }
   # Optional, front-end work only. Empty = developer / reviewer_a.
   frontend_developer: {}
   frontend_reviewer:  {}   # replaces reviewer_a on front-end lanes; reviewer_b stays
+
+# Roles are defaults: the orchestrator picks agent, model and effort per unit
+# (references/agents.md). The palette limits that choice; empty = any model
+# found installed and working. Example: [claude-sonnet-5-5, claude-opus-5-5, gpt-6.2-sol]
+palette: []
 
 memory:
   target: ask      # ask | none | markdown | <tool name>

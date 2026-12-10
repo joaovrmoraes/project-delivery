@@ -42,8 +42,8 @@ Find it (`$PROJECT_DELIVERY_HOME`, else `${XDG_CONFIG_HOME:-~/.config}/project-d
 
 ## 2. Agents
 
-Detect which agent CLIs are installed (`command -v claude codex gemini`, and
-any other the user names). Show what you found and ask which ones they want
+Detect which agent CLIs are installed and which models each offers
+(`agents.md`). Show what you found and ask which ones they want
 to use for this kind of work.
 
 ## 3. Roles, models and effort
