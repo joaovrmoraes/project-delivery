@@ -112,6 +112,14 @@ for the others.
 - Workers never write to memory stores, never push and never merge into an
   environment branch. Their spec says so.
 - A worker's "done" is a claim until tests and reviews confirm it.
+- **Relay instead of growing.** Every wake re-reads your whole context, so a
+  long orchestrator session is the most expensive thing in a run. At the end
+  of each phase, and after each lane merged in phase 6, if no worker is
+  running: write the handoff file (`references/intake-and-branching.md`),
+  start a fresh orchestrator with the same agent, model and effort that loads
+  this skill and reads the handoff, tell the user to continue in it, and close
+  your own session. Never relay while a worker runs: its reports come to you.
+  Without an IDE that can start agents, ask the user to open the new session.
 - Only the orchestrator writes memories, after asking unless the user turned
   that off (`memory.confirm: false`).
 

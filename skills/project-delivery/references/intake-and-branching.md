@@ -34,7 +34,11 @@ Two shapes. The plan proposes one by size and the user approves it.
 - Merges go up one level at a time: task → story → epic.
 - One orchestrator, at level 0, plans and dispatches every level. It writes a
   handoff file at the end of each phase so a long run never depends on one
-  growing context.
+  growing context. The next orchestrator knows only what is in it, so it
+  holds: the run folder and `run.json`; the phase reached and the next step;
+  what the user approved and decided, with dates; open questions; and every
+  standing instruction the user gave in the conversation (what never to
+  publish, what to ask before, what not to touch), word for word.
 - **Naming**: follow the project's pattern (check `git branch -a` and recent
   merges). With no pattern, propose one, for example
   `<task-id>/<type>/<short-summary>`, and ask.

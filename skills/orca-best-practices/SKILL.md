@@ -90,6 +90,15 @@ created first with an explicit `--parent-worktree`, then given its worker.
 - Keep the orchestrator's context lean: state lives in the run files, workers
   and subagents do the reading, and you compact or clear between phases when
   the agent supports it. Context size multiplies the cost of every wake.
+- Relay to a fresh orchestrator at a quiet point, never with a worker active:
+  1. `orca orchestration worker-list --terminal-state active` is empty;
+  2. the handoff file is written;
+  3. `orca agent launch --agent <agent> --model <id> --effort <level>
+     --prompt "Load the project-delivery skill and continue the run from
+     <run folder>/handoff.md"`;
+  4. read the new terminal until it has loaded the skill and the handoff;
+  5. tell the user which tab to continue in, then
+     `orca terminal close --terminal "$ORCA_TERMINAL_HANDLE" --tab`.
 
 ## Processes and terminals
 
