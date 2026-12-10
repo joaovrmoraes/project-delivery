@@ -1,3 +1,15 @@
+<p align="center">
+  <img src="assets/banner.png" alt="project-delivery: an orchestrator sends parallel lanes through checkpoint gates into one finished package" width="100%">
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-teal"></a>
+  <img alt="Agents: Claude Code, Codex, Gemini CLI" src="https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Gemini%20CLI-1f2937">
+  <img alt="Format: SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-1f2937">
+</p>
+
+<p align="center"><b>Plan with you, build in parallel, pass every gate, close clean.</b></p>
+
 # project-delivery
 
 > **Status: early.** Written and self-checked, not yet battle-tested on real runs.
@@ -5,6 +17,42 @@
 A personal agent skill that encodes how I deliver software projects with AI agents: read the project first, plan, stop for approval, build in parallel, test, review, integrate, close. It is my way of working, written down so an agent can follow it.
 
 It is published because it might be useful to someone else. **Feel free to fork it, edit it, and send suggestions.**
+
+## How it works
+
+One orchestrator plans with you and coordinates the workers. You approve before anything is built, and every phase ends at a gate: some are your decision, some are checked by `scripts/gate.py`.
+
+```mermaid
+flowchart TD
+    req([Your request]) --> read[0 · Read the project<br/>specs, conventions, CI, libraries]
+    read --> plan[1 · Plan<br/>lanes, estimate, packages,<br/>execution approach]
+    plan --> approve{2 · You approve?}
+    approve -- adjust --> plan
+    approve -- yes --> runjson[(run.json)]
+    runjson --> A[Lane A] & B[Lane B] & C[Lane C]
+    subgraph lanes [3 · Build in parallel, one worktree per lane]
+        A --> gA{{gate build}}
+        B --> gB{{gate build}}
+        C --> gC{{gate build}}
+    end
+    gA & gB & gC --> test[4 · Test locally<br/>CI steps, e2e, simulation]
+    test --> review[5 · Two independent reviews<br/>different models, separate contexts]
+    review -- P1 to P3 found --> fix[Fix] --> review
+    review -- clean --> merge[6 · Merge lanes into the epic]
+    merge --> gI{{gate integrate}}
+    gI --> close[7 · Close<br/>report, cleanup, lessons]
+    close --> gK{{gate close}}
+    gK --> done([Epic branch ready for you to merge])
+    crit[Critical decision<br/>schema, auth, data, infra, cost] -. stop and ask .-> you((You))
+```
+
+| Gate | Passes when |
+|---|---|
+| `gate build` | the lane is committed, the project's own lint and type checks pass, and it adds no package outside the approved list |
+| `gate integrate` | every lane is merged into the epic, its worktree is gone, and the epic adds no unapproved package |
+| `gate close` | no worktree, worker, server or scratch copy of the run is left, and the closing report exists |
+
+A gate checks what a script can see; the judgment in each phase stays with the orchestrator and with you.
 
 ## Principles
 
@@ -121,3 +169,5 @@ tests/                    self-checks for install.sh and the scripts
 ## License
 
 [MIT](LICENSE)
+
+The banner was generated with Codex image generation; its file keeps the generator's C2PA provenance.
