@@ -43,8 +43,17 @@ Find it (`$PROJECT_DELIVERY_HOME`, else `${XDG_CONFIG_HOME:-~/.config}/project-d
 ## 2. Agents
 
 Detect which agent CLIs are installed and which models each offers
-(`agents.md`). Show what you found and ask which ones they want
-to use for this kind of work.
+(`agents.md`). Show what you found, with one line per model on what it is
+good for, and ask:
+
+- which models they want to use for this kind of work. The answer becomes
+  `palette` in `config.yaml`; "all that work" leaves it empty;
+- which plan or subscription each agent runs on and how tight its limits
+  usually are. The skill cannot detect that; record it in `learned.md` and
+  use it to spread work;
+- any preference per model (a model only for front end, the efforts a model
+  should run at, one to avoid). Each preference becomes a rule in
+  `learned.md`.
 
 ## 3. Roles, models and effort
 
@@ -85,7 +94,7 @@ end, security, privacy, interviewing, dashboards), or none.
 
 ## 7. Summary and write
 
-Show the resulting `config.yaml` changes as a diff. On approval, write them,
+Show the resulting `config.yaml` and `learned.md` changes as a diff. On approval, write them,
 set `onboarded: <YYYY-MM-DD>`, and commit in the layer
 (`personal-layer.md`) with the message "onboarding".
 
