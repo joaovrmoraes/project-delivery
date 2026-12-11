@@ -42,6 +42,9 @@ orchestrator do not redo it.
   contracts, or code that is subtle to get right.
 - Reviewers run on a different model family from whoever built the unit, and
   never review their own code.
+- Reviewers follow the same rule as builders: a trivial change (a rename,
+  tests only, docs only) gets a light pair, still from two families. Keep the
+  strong pair for risky units.
 - Watch the limits. When one subscription is close to its limit, move
   standard work to the other one and say so.
 - Name every choice and its reason in the plan's execution approach. The
